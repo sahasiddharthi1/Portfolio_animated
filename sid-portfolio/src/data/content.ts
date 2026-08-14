@@ -8,6 +8,7 @@ export const profile = {
   github: "https://github.com/sahasiddharthi1",
   site: "siddharthi.dev",
   location: "Hyderabad, India · Bangalore, India",
+  statusPage: "https://siddharthi-portfolio.openstatus.dev",
 };
 
 export const stats = [
