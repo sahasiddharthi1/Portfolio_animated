@@ -5,6 +5,7 @@ import Showcase from "./components/Showcase";
 import Projects from "./components/Projects";
 import { AgentProjects, Skills, TechMarquee, EducationFooter } from "./components/MoreSections";
 import NavPillLink from "./components/NavPillLink";
+import { usePageTurn } from "./lib/usePageTurn";
 
 function Nav() {
   const links = [
@@ -58,6 +59,7 @@ function Nav() {
 }
 
 export default function App() {
+  usePageTurn();
   return (
     <div className="bg-ink font-sans text-paper">
       <Nav />

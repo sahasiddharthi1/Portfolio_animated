@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { playCropped } from "../lib/sound";
 
 interface RoundCarouselImage {
   src: string;
@@ -18,6 +19,7 @@ interface RoundCarouselProps {
   cornerRadius?: number;
   innerDim?: number;
   background?: string;
+  whooshSound?: string;
   style?: React.CSSProperties;
 }
 
@@ -37,6 +39,7 @@ export default function RoundCarousel({
   cornerRadius = 22,
   innerDim = 3.5,
   background = "transparent",
+  whooshSound = "/showcase/dragon-studio-simple-whoosh-382724.mp3",
   style = {},
 }: RoundCarouselProps) {
   const items = images.length > 0 ? images : DEFAULT_IMAGES;
@@ -48,12 +51,38 @@ export default function RoundCarousel({
   const velRef = useRef(0);
   const lastRef = useRef(0);
   const dragRef = useRef({ active: false, x: 0 });
+  const lastWhooshRef = useRef(0);
 
   const angle = 360 / count;
   const factor = 1 + spacing * 0.15;
   const radius = (imageWidth * factor) / (2 * Math.tan(Math.PI / count));
   const radiusPx = cornerRadius;
   const degPerSec = speed * 6 * (direction === "left" ? -1 : 1);
+
+  const playWhoosh = () => {
+    const now = performance.now();
+    if (now - lastWhooshRef.current < 220) return;
+    lastWhooshRef.current = now;
+    playCropped(whooshSound);
+  };
+
+  const onPointerDown = (e: React.PointerEvent) => {
+    if (!drag) return;
+    e.currentTarget.setPointerCapture?.(e.pointerId);
+    dragRef.current = { active: true, x: e.clientX };
+    velRef.current = 0;
+    lastWhooshRef.current = 0;
+  };
+  const onPointerMove = (e: React.PointerEvent) => {
+    const d = dragRef.current;
+    if (!d.active) return;
+    const dx = e.clientX - d.x;
+    d.x = e.clientX;
+    const k = 0.3 * sensitivity;
+    rotYRef.current += dx * k;
+    velRef.current = dx * k * 60;
+    playWhoosh();
+  };
 
   useEffect(() => {
     const ring = ringRef.current;
@@ -103,21 +132,6 @@ export default function RoundCarousel({
     };
   }, [radius, degPerSec, count]);
 
-  const onPointerDown = (e: React.PointerEvent) => {
-    if (!drag) return;
-    e.currentTarget.setPointerCapture?.(e.pointerId);
-    dragRef.current = { active: true, x: e.clientX };
-    velRef.current = 0;
-  };
-  const onPointerMove = (e: React.PointerEvent) => {
-    const d = dragRef.current;
-    if (!d.active) return;
-    const dx = e.clientX - d.x;
-    d.x = e.clientX;
-    const k = 0.3 * sensitivity;
-    rotYRef.current += dx * k;
-    velRef.current = dx * k * 60;
-  };
   const onPointerUp = (e: React.PointerEvent) => {
     e.currentTarget.releasePointerCapture?.(e.pointerId);
     dragRef.current.active = false;

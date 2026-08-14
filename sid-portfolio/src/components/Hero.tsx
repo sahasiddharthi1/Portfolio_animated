@@ -53,7 +53,7 @@ export default function Hero() {
   }, []);
 
   return (
-    <section ref={rootRef} className="relative min-h-[100svh] overflow-hidden bg-ink">
+    <section ref={rootRef} data-page className="relative min-h-[100svh] overflow-hidden bg-ink">
       {/* Full-bleed liquid distortion photo, desktop full-screen */}
       <div className="absolute inset-0">
         <LiquidHover imageSrc="/hero-photo.png" resolution={11} cursorSize={110} intensity={38} />
@@ -105,6 +105,14 @@ export default function Hero() {
               github.com/sahasiddharthi1 ↗
             </a>
             <a
+              href={profile.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-sm border border-paper/30 px-4 py-3 font-mono text-xs text-paper transition hover:border-paper sm:px-6 sm:text-sm"
+            >
+              LinkedIn ↗
+            </a>
+            <a
               href="https://drive.google.com/uc?export=download&id=1JAvFxh3Wo7Sk2DdbJqyQ-QV4rQJnclxt"
               target="_blank"
               rel="noreferrer"
@@ -121,7 +129,7 @@ export default function Hero() {
               Resume — Fullstack
             </a>
           </div>
-          <span className="mt-4 block font-mono text-[10px] uppercase tracking-widest text-mute">
+          <span className="mt-4 block font-mono text-xs font-bold uppercase tracking-widest text-paper/75">
             move your cursor across the page — hover to distort
           </span>
 

@@ -62,7 +62,7 @@ const TECH_LOGOS: LogoItem[] = [
 
 export function TechMarquee() {
   return (
-    <section className="border-t border-mute/15 bg-ink" aria-label="Technology logos marquee">
+    <section data-page className="border-t border-mute/15 bg-ink" aria-label="Technology logos marquee">
       <div className="overflow-hidden py-7">
         <LogoLoop
           logos={TECH_LOGOS}
@@ -83,7 +83,7 @@ export function TechMarquee() {
 
 export function AgentProjects() {
   return (
-    <section className="border-t border-mute/15 bg-ink px-6 py-24 md:px-10">
+    <section data-page className="border-t border-mute/15 bg-ink px-6 py-24 md:px-10">
       <SectionEyebrow index="0x07" label="AI agent builds" />
       <div className="mt-10">
         <MagicBento
@@ -102,6 +102,7 @@ export function AgentProjects() {
             enableMagnetism={true}
             clickEffect={true}
             glowColor="76, 224, 210"
+            clickSound="/showcase/universfield-new-notification-040-493469.mp3"
           />
         </div>
     </section>
@@ -114,6 +115,7 @@ export function Skills() {
   return (
     <section
       id="skills"
+      data-page
       className="relative border-t border-mute/15 bg-ink px-6 py-24 md:px-10"
       onMouseEnter={() => setOverStack(true)}
       onMouseLeave={() => setOverStack(false)}
@@ -165,6 +167,7 @@ export function EducationFooter() {
   return (
     <section
       id="contact"
+      data-page
       className="relative overflow-hidden border-t border-mute/15 bg-ink px-6 py-24 md:px-10"
     >
       <div className="pointer-events-none absolute -right-40 top-1/2 h-[640px] w-[640px] -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl" />

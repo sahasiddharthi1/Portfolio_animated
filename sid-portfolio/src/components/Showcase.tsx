@@ -11,7 +11,7 @@ const showcaseImages = [
 
 export default function Showcase() {
   return (
-    <section className="relative overflow-hidden border-t border-ink/10 bg-paper py-20">
+    <section data-page className="relative overflow-hidden border-t border-ink/10 bg-paper py-20">
       {/* Gooey blob that develops as you scroll through the section */}
       <GooeyScroll
         colWidth={0.7}
@@ -34,16 +34,21 @@ export default function Showcase() {
         </div>
 
         {/* Full desktop width, moderate (not full-screen) height */}
-        <div className="mt-10 h-[300px] w-full sm:h-[340px] md:h-[380px]">
-          <RoundCarousel
-            images={showcaseImages}
-            imageWidth={280}
-            imageHeight={280}
-            spacing={7}
-            speed={4}
-            tilt={-5}
-            cornerRadius={14}
-          />
+        <div className="mt-10">
+          <p className="mb-3 text-center font-mono text-sm font-bold uppercase tracking-widest text-paper/50">
+            Drag the ring to spin between nodes. Each one is a system built end-to-end — protocol, persistence, and the UI on top.
+          </p>
+          <div className="h-[300px] w-full sm:h-[340px] md:h-[380px]">
+            <RoundCarousel
+              images={showcaseImages}
+              imageWidth={280}
+              imageHeight={280}
+              spacing={7}
+              speed={4}
+              tilt={-5}
+              cornerRadius={14}
+            />
+          </div>
         </div>
       </div>
     </section>

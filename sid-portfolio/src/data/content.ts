@@ -7,7 +7,7 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/siddharthi-saha-269280259/",
   github: "https://github.com/sahasiddharthi1",
   site: "siddharthi.dev",
-  location: "Hyderabad, India",
+  location: "Hyderabad, India · Bangalore, India",
 };
 
 export const stats = [

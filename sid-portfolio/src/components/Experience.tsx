@@ -5,7 +5,7 @@ import idTag from "../assets/lanyard/id-tag.jpg";
 
 export default function Experience() {
   return (
-    <section id="experience" className="relative border-t border-mute/15 bg-ink px-6 py-24 md:px-10">
+    <section id="experience" data-page className="relative border-t border-mute/15 bg-ink px-6 py-24 md:px-10">
       <div className="absolute inset-0">
         <GridScan
           sensitivity={0.55}

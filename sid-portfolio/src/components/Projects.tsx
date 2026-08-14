@@ -3,28 +3,36 @@ import BlackHole from "./BlackHole";
 import VariableFontHoverByLetter from "./VariableFontHoverByLetter";
 import { SectionEyebrow } from "./Experience";
 import { projects } from "../data/content";
+import { playCropped } from "../lib/sound";
+
+const PROJECT_POP_SOUND = "/showcase/soundreality-pop-423717.mp3";
 
 export default function Projects() {
   const [active, setActive] = useState(0);
   const project = projects[active];
 
+  const playPop = () => {
+    const audio = playCropped(PROJECT_POP_SOUND);
+    audio.volume = 0.8;
+  };
+
   return (
-    <section id="projects" className="relative border-t border-mute/15 bg-ink px-6 py-24 md:px-10">
+    <section id="projects" data-page className="relative border-t border-mute/15 bg-ink px-6 py-24 md:px-10">
       <div className="pointer-events-none absolute inset-0 opacity-40">
         <BlackHole colors={["#aab4c4"]} trail={40} />
       </div>
       <div className="relative mx-auto max-w-6xl">
         <SectionEyebrow index="0x06" label="Projects — a small cluster of nodes" />
-        <p className="mt-4 max-w-2xl text-mute">
-          Drag the ring to spin between nodes. Each one is a system built end-to-end — protocol, persistence, and the UI on top.
-        </p>
 
         <div className="mt-10 max-w-2xl">
             <div className="flex flex-wrap gap-2">
               {projects.map((p, i) => (
                 <button
                   key={p.id}
-                  onClick={() => setActive(i)}
+                  onClick={() => {
+                    playPop();
+                    setActive(i);
+                  }}
                   className="rounded-sm border px-3 py-1.5 font-mono text-xs transition"
                   style={{
                     borderColor: active === i ? p.color : "rgba(138,147,160,0.3)",

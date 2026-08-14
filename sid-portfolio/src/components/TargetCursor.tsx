@@ -1,5 +1,6 @@
 import { useEffect, useRef, useCallback, useMemo } from "react";
 import { gsap } from "gsap";
+import { playCropped } from "../lib/sound";
 import "./TargetCursor.css";
 
 interface TargetCursorProps {
@@ -10,6 +11,7 @@ interface TargetCursorProps {
   parallaxOn?: boolean;
   cursorColor?: string;
   cursorColorOnTarget?: string;
+  detectSound?: string;
 }
 
 const getContainingBlock = (element: HTMLElement | null): HTMLElement | null => {
@@ -46,6 +48,7 @@ export default function TargetCursor({
   parallaxOn = true,
   cursorColor = "#ffffff",
   cursorColorOnTarget,
+  detectSound = "/showcase/virtual_vibes-glitch-sound-effect-hd-379466.mp3",
 }: TargetCursorProps) {
   const cursorRef = useRef<HTMLDivElement>(null);
   const cornersRef = useRef<NodeListOf<HTMLElement> | null>(null);
@@ -228,6 +231,8 @@ export default function TargetCursor({
       const corners = Array.from(cornersRef.current);
       corners.forEach((corner) => gsap.killTweensOf(corner, "x,y"));
 
+      playCropped(detectSound, 0.1);
+
       gsap.killTweensOf(cursorRef.current, "rotation");
       spinTl.current?.pause();
       gsap.set(cursorRef.current, { rotation: 0 });
@@ -397,6 +402,7 @@ return () => {
     parallaxOn,
     cursorColor,
     cursorColorOnTarget,
+    detectSound,
   ]);
 
   useEffect(() => {

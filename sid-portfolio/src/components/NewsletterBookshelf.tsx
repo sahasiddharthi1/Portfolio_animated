@@ -1097,6 +1097,11 @@ export function NewsletterBookshelf({
       }
       style={{ height } as CSSProperties}
     >
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-40 border-b border-paper/10 bg-ink/80 px-4 py-2.5 backdrop-blur">
+        <p className="text-center font-mono text-sm font-black uppercase tracking-widest text-paper">
+          Click on a book to learn more about it, and click on the shelf to return the book to its place.
+        </p>
+      </div>
       <div
         ref={stageRef}
         tabIndex={0}

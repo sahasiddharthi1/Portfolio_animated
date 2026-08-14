@@ -2,6 +2,7 @@ import * as React from "react";
 import { useRef, useEffect, useCallback, useState } from "react";
 import { gsap } from "gsap";
 import "./MagicBento.css";
+import { playCropped } from "../lib/sound";
 
 const DEFAULT_PARTICLE_COUNT = 12;
 const DEFAULT_SPOTLIGHT_RADIUS = 300;
@@ -105,6 +106,7 @@ interface ParticleCardProps {
   enableTilt?: boolean;
   clickEffect?: boolean;
   enableMagnetism?: boolean;
+  clickSound?: string;
 }
 
 const ParticleCard = ({
@@ -117,6 +119,7 @@ const ParticleCard = ({
   enableTilt = true,
   clickEffect = false,
   enableMagnetism = false,
+  clickSound,
 }: ParticleCardProps) => {
   const cardRef = useRef<HTMLDivElement | null>(null);
   const particlesRef = useRef<HTMLDivElement[]>([]);
@@ -280,6 +283,10 @@ const ParticleCard = ({
     const handleClick = (e: MouseEvent) => {
       if (!clickEffect) return;
 
+      if (clickSound) {
+        playCropped(clickSound);
+      }
+
       const rect = element.getBoundingClientRect();
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
@@ -343,6 +350,7 @@ const ParticleCard = ({
     enableMagnetism,
     clickEffect,
     glowColor,
+    clickSound,
   ]);
 
   return (
@@ -536,6 +544,7 @@ interface MagicBentoProps {
   glowColor?: string;
   clickEffect?: boolean;
   enableMagnetism?: boolean;
+  clickSound?: string;
 }
 
 const MagicBento = ({
@@ -551,6 +560,7 @@ const MagicBento = ({
   glowColor = DEFAULT_GLOW_COLOR,
   clickEffect = true,
   enableMagnetism = true,
+  clickSound,
 }: MagicBentoProps) => {
   const gridRef = useRef<HTMLDivElement | null>(null);
   const isMobile = useMobileDetection();
@@ -593,6 +603,7 @@ const MagicBento = ({
                 enableTilt={enableTilt}
                 clickEffect={clickEffect}
                 enableMagnetism={enableMagnetism}
+                clickSound={clickSound}
               >
                 <div className="magic-bento-card__header">
                   <div className="magic-bento-card__label">{card.label}</div>
