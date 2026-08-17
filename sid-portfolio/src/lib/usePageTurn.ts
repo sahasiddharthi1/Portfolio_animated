@@ -1,14 +1,14 @@
 import { useEffect, useRef } from "react";
 import { playCropped, warmSound } from "./sound";
 
-const PAGE_TURN_SOUND = "/showcase/c_janine-page-turn-503579.mp3";
+const SLIDE_SOUND = "/showcase/soundshelfstudio-ui-swipe-navigation-soft-523625.mp3";
 
 export function usePageTurn() {
   const activeRef = useRef(0);
   const lastPlayRef = useRef(0);
 
   useEffect(() => {
-    warmSound(PAGE_TURN_SOUND);
+    warmSound(SLIDE_SOUND);
     const sections = Array.from(
       document.querySelectorAll<HTMLElement>("[data-page]")
     );
@@ -18,7 +18,7 @@ export function usePageTurn() {
       const now = performance.now();
       if (now - lastPlayRef.current < 140) return;
       lastPlayRef.current = now;
-      playCropped(PAGE_TURN_SOUND);
+      playCropped(SLIDE_SOUND, undefined, 0.6);
     };
 
     const update = () => {
@@ -45,4 +45,3 @@ export function usePageTurn() {
     };
   }, []);
 }
-

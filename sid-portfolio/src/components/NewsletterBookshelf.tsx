@@ -140,8 +140,8 @@ function deriveLayout(items: NewsletterBookshelfItem[]) {
   return items.map<BookLayout>((item) => {
     const random = seeded(hash(item.id));
     const fallbackColor = PALETTE[Math.floor(random() * PALETTE.length)]!;
-    const width = 0.62 + random() * 0.36;
-    const bookHeight = 5.2 + (random() * 2 - 1) * 0.3;
+    const width = 0.4 + random() * 0.42;
+    const bookHeight = 3.5 + random() * 1.3;
     const color = item.color ?? fallbackColor;
     const foil =
       item.foil ?? (luminance(color) < 0.5 ? "#f2ead8" : "#3030ff");
@@ -988,11 +988,17 @@ export function NewsletterBookshelf({
     [books],
   );
 
+  const close = useCallback(() => {
+    setSelectedIndex(null);
+    orbit.current = { yaw: 0, pitch: 0 };
+    stageRef.current?.focus({ preventScroll: true });
+  }, []);
+
   const selectBook = useCallback(
     (index: number) => {
       if (suppressClick.current) return;
       if (selectedIndex === index) {
-        openBook(index);
+        close();
         return;
       }
 
@@ -1019,14 +1025,8 @@ export function NewsletterBookshelf({
 
       presentBook(index);
     },
-    [books, moveCamera, openBook, presentBook, reducedMotion, selectedIndex],
+    [books, close, moveCamera, presentBook, reducedMotion, selectedIndex],
   );
-
-  const close = useCallback(() => {
-    setSelectedIndex(null);
-    orbit.current = { yaw: 0, pitch: 0 };
-    stageRef.current?.focus({ preventScroll: true });
-  }, []);
 
   const switchFocused = useCallback(
     (direction: number) => {
@@ -1099,7 +1099,7 @@ export function NewsletterBookshelf({
     >
       <div className="pointer-events-none absolute inset-x-0 top-0 z-40 border-b border-paper/10 bg-ink/80 px-4 py-2.5 backdrop-blur">
         <p className="text-center font-mono text-sm font-black uppercase tracking-widest text-paper">
-          Click on a book to learn more about it, and click on the shelf to return the book to its place.
+          Click on a book to learn more about it, and click on it again to return the book to its place.
         </p>
       </div>
       <div
@@ -1108,7 +1108,7 @@ export function NewsletterBookshelf({
         role="region"
         aria-label={
           selectedBook
-            ? `${selectedBook.title} focused. Drag to rotate or activate again to open.`
+            ? `${selectedBook.title} focused. Drag to rotate. Click again or press Esc to return it to the shelf.`
             : `Interactive archive with ${books.length} editions`
         }
         className="relative h-full w-full touch-pan-y overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--shelf-accent)]"
@@ -1194,7 +1194,7 @@ export function NewsletterBookshelf({
               <p className="mt-3 text-sm text-paper/60">{selectedBook.detail}</p>
             )}
             <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-paper/40">
-              Esc or drag to close
+              Click again, Esc, or drag to close
             </p>
           </div>
         )}

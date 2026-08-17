@@ -117,11 +117,13 @@ export function MusicPlayer({
         </motion.div>
 
         {/* Record Disc */}
-        <div
-          className="relative w-full h-full rounded-full border-4 sm:border-8 border-blue-300/20 shadow-xl overflow-hidden shadow-blue-950/60 bg-[#071428] animate-spin"
-          style={{
-            animationDuration: "4s",
-            animationPlayState: isPlaying ? "running" : "paused",
+        <motion.div
+          className="relative w-full h-full rounded-full border-4 sm:border-8 border-blue-300/20 shadow-xl overflow-hidden shadow-blue-950/60 bg-[#071428]"
+          animate={{ rotate: isPlaying ? 360 : 0 }}
+          transition={{
+            duration: isPlaying ? 4 : 0,
+            ease: "linear",
+            repeat: isPlaying ? Infinity : 0,
           }}
         >
           {/* Album Cover Background */}
@@ -158,7 +160,7 @@ export function MusicPlayer({
             {/* The very center pin hole */}
             <div className="w-3 h-3 md:w-4 md:h-4 bg-blue-200/80 rounded-full shadow-inner border border-blue-950/50" />
           </div>
-        </div>
+        </motion.div>
       </div>
     </div>
   );

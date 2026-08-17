@@ -91,7 +91,7 @@ export default function Hero() {
           <p className="mt-6 max-w-xl text-lg text-paper/80 md:text-xl">{profile.tagline}</p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <a
-              href={`mailto:${profile.email}`}
+              href="#contact"
               className="rounded-sm border border-signal/60 bg-signal px-4 py-3 font-mono text-xs font-semibold text-ink transition hover:bg-transparent hover:text-signal sm:px-6 sm:text-sm"
             >
               Get in touch

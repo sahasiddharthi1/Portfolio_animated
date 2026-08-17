@@ -4,7 +4,6 @@ import Experience from "./components/Experience";
 import Showcase from "./components/Showcase";
 import Projects from "./components/Projects";
 import { AgentProjects, Skills, TechMarquee, EducationFooter } from "./components/MoreSections";
-import SystemStatus from "./components/SystemStatus";
 import NavPillLink from "./components/NavPillLink";
 import { usePageTurn } from "./lib/usePageTurn";
 
@@ -71,7 +70,6 @@ export default function App() {
       <AgentProjects />
       <TechMarquee />
       <Skills />
-      <SystemStatus />
       <EducationFooter />
     </div>
   );

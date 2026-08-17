@@ -172,7 +172,7 @@ export function EducationFooter() {
     >
       <div className="pointer-events-none absolute -right-40 top-1/2 h-[640px] w-[640px] -translate-y-1/2 rounded-full bg-blue-500/10 blur-3xl" />
       <div className="pointer-events-none absolute left-[-12rem] bottom-[-14rem] h-[420px] w-[420px] rounded-full bg-blue-600/10 blur-3xl" />
-      <div className="absolute right-[-4rem] top-[38%] -translate-y-1/2 scale-[0.45] sm:right-[-6rem] sm:scale-75 md:right-[-4rem] md:scale-90 xl:right-[-2rem] xl:scale-100">
+      <div className="absolute right-[-4rem] top-[38%] hidden -translate-y-1/2 scale-[0.45] sm:right-[-6rem] sm:scale-75 md:right-[-4rem] md:block md:scale-90 xl:right-[-2rem] xl:scale-100">
         <MusicPlayer src={MUSIC_SRC} coverArt={coverImage} />
       </div>
       <div className="relative z-10 mx-auto max-w-6xl">
@@ -212,6 +212,10 @@ export function EducationFooter() {
               </a>
             </div>
           </div>
+        </div>
+
+        <div className="mt-16 flex justify-center md:hidden">
+          <MusicPlayer src={MUSIC_SRC} coverArt={coverImage} />
         </div>
 
         <p className="mt-20 border-t border-mute/15 pt-6 font-mono text-[11px] text-mute">

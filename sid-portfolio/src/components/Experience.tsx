@@ -1,9 +1,24 @@
+import { useEffect, useState } from "react";
 import { experience } from "../data/content";
 import GridScan from "./GridScan";
 import Lanyard from "./Lanyard";
 import idTag from "../assets/lanyard/id-tag.jpg";
 
+function isMacDesktop() {
+  if (typeof navigator === "undefined") return false;
+  return (
+    /Mac|MacIntel/i.test(navigator.platform || "") &&
+    (navigator.maxTouchPoints ?? 0) === 0
+  );
+}
+
 export default function Experience() {
+  const [hideLanyard, setHideLanyard] = useState(false);
+
+  useEffect(() => {
+    setHideLanyard(isMacDesktop());
+  }, []);
+
   return (
     <section id="experience" data-page className="relative border-t border-mute/15 bg-ink px-6 py-24 md:px-10">
       <div className="absolute inset-0">
@@ -25,9 +40,11 @@ export default function Experience() {
           showPreview={false}
         />
       </div>
-      <div className="lanyard-holder absolute -left-48 top-0 z-10 h-[720px] w-[calc(100%-3rem)] max-w-[760px] md:-left-80 md:max-w-[920px]">
-        <Lanyard position={[0, 0, 15]} gravity={[0, -40, 0]} frontImage={idTag} />
-      </div>
+      {!hideLanyard && (
+        <div className="lanyard-holder absolute -left-48 top-0 z-10 hidden h-[720px] w-[calc(100%-3rem)] max-w-[760px] md:-left-80 md:block md:max-w-[920px]">
+          <Lanyard position={[0, 0, 15]} gravity={[0, -40, 0]} frontImage={idTag} />
+        </div>
+      )}
       <div className="relative z-20 mx-auto max-w-6xl">
         <SectionEyebrow index="0x05" label="Experience" />
         <div className="mt-10 grid grid-cols-1 gap-10 md:grid-cols-[0.9fr_1.6fr]">

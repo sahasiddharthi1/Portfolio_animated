@@ -29,9 +29,10 @@ function getOffset(src: string): Promise<number> {
   return ctxPromise[src];
 }
 
-export function playCropped(src: string, duration?: number) {
+export function playCropped(src: string, duration?: number, volume?: number) {
   const audio = new Audio(src);
   audio.preload = "auto";
+  audio.volume = volume ?? 1;
   getOffset(src).then((offset) => {
     audio.currentTime = offset;
     audio.play().catch(() => {});
