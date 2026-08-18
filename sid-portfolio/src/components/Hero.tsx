@@ -55,7 +55,7 @@ export default function Hero() {
   return (
     <section ref={rootRef} data-page className="relative min-h-[100svh] overflow-hidden bg-ink">
       {/* Full-bleed liquid distortion photo, desktop full-screen */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 opacity-70">
         <LiquidHover imageSrc="/hero-photo.png" resolution={11} cursorSize={110} intensity={38} />
       </div>
 
